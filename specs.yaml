@@ -20763,9 +20763,31 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const disputes = await client.disputes.listForPayment({
+                paymentId: 'tr_5B8cwPMGnU6qLbRvo7qEZo',
+                limit: 10,
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  disputes = client_sdk.disputes.list_for_payment(
+                      payment_id="tr_5B8cwPMGnU6qLbRvo7qEZo",
+                      limit=10,
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -20954,9 +20976,32 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const disputes = await client.disputes.list({
+                sortUpdatedAt: 'asc',
+                updatedSince: new Date('2026-01-15T10:30:00Z'),
+              });
           - language: python
-            code: ''
+            code: |-
+              from datetime import datetime, timezone
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  disputes = client_sdk.disputes.list(
+                      sort_updated_at=mollie.DisputeSortUpdatedAt.ASC,
+                      updated_since=datetime(2026, 1, 15, 10, 30, tzinfo=timezone.utc),
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -21192,9 +21237,29 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const dispute = await client.disputes.get({
+                disputeId: 'dsp_5B8cwPMGnU6qLbRvo7qEZo',
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  dispute = client_sdk.disputes.get(
+                      dispute_id="dsp_5B8cwPMGnU6qLbRvo7qEZo",
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -21319,9 +21384,29 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const defenses = await client.disputes.listDefenses({
+                disputeId: 'dsp_5B8cwPMGnU6qLbRvo7qEZo',
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  defenses = client_sdk.disputes.list_defenses(
+                      dispute_id="dsp_5B8cwPMGnU6qLbRvo7qEZo",
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -21487,9 +21572,51 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const defense = await client.disputes.createDefense({
+                disputeId: 'dsp_5B8cwPMGnU6qLbRvo7qEZo',
+                idempotencyKey: '123e4567-e89b-12d3-a456-426614174000',
+                createDefenseRequest: {
+                  description: 'Customer received and used the product before disputing',
+                  evidence: [
+                    {
+                      fileId: 'file_1A2B3C4D5E',
+                      description: 'Shipping confirmation',
+                      type: 'shipping-proof',
+                    },
+                  ],
+                },
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  defense = client_sdk.disputes.create_defense(
+                      dispute_id="dsp_5B8cwPMGnU6qLbRvo7qEZo",
+                      idempotency_key="123e4567-e89b-12d3-a456-426614174000",
+                      create_defense_request=mollie.CreateDefenseRequest(
+                          description="Customer received and used the product before disputing",
+                          evidence=[
+                              mollie.CreateDefenseRequestEvidence(
+                                  file_id="file_1A2B3C4D5E",
+                                  description="Shipping confirmation",
+                                  type=mollie.EvidenceType.SHIPPING_PROOF,
+                              ),
+                          ],
+                      ),
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -21640,9 +21767,37 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              await client.disputes.createResolution({
+                disputeId: 'dsp_5B8cwPMGnU6qLbRvo7qEZo',
+                idempotencyKey: '123e4567-e89b-12d3-a456-426614174000',
+                requestBody: {
+                  type: 'loss-accepted',
+                },
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  client_sdk.disputes.create_resolution(
+                      dispute_id="dsp_5B8cwPMGnU6qLbRvo7qEZo",
+                      idempotency_key="123e4567-e89b-12d3-a456-426614174000",
+                      request_body=mollie.CreateDisputeResolutionRequestBody(
+                          type=mollie.ResolutionType.LOSS_ACCEPTED,
+                      ),
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -21722,9 +21877,31 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const defense = await client.disputes.getDefense({
+                disputeId: 'dsp_5B8cwPMGnU6qLbRvo7qEZo',
+                defenseId: 'dspd_5B8cwPMGnU6qLbRvo7qEZo',
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  defense = client_sdk.disputes.get_defense(
+                      dispute_id="dsp_5B8cwPMGnU6qLbRvo7qEZo",
+                      defense_id="dspd_5B8cwPMGnU6qLbRvo7qEZo",
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -21826,9 +22003,25 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const files = await client.files.list();
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  files = client_sdk.files.list()
           - language: ruby
             code: ''
       x-speakeasy-group: files
@@ -21955,9 +22148,43 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { readFile } from 'node:fs/promises';
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const file = await client.files.upload({
+                requestBody: {
+                  file: {
+                    fileName: 'shipping-receipt.pdf',
+                    content: await readFile('/path/to/shipping-receipt.pdf'),
+                  },
+                  purpose: 'dispute-evidence',
+                },
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  with open("/path/to/shipping-receipt.pdf", "rb") as f:
+                      file = client_sdk.files.upload(
+                          request_body=mollie.UploadFileRequestBody(
+                              file=mollie.File(
+                                  file_name="shipping-receipt.pdf",
+                                  content=f,
+                              ),
+                              purpose=mollie.FilePurpose.DISPUTE_EVIDENCE,
+                          ),
+                      )
           - language: ruby
             code: ''
       x-speakeasy-group: files
@@ -22001,9 +22228,29 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const file = await client.files.get({
+                fileId: 'file_1A2B3C4D5E',
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  file = client_sdk.files.get(
+                      file_id="file_1A2B3C4D5E",
+                  )
           - language: ruby
             code: ''
       responses:
