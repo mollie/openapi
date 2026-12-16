@@ -8872,6 +8872,20 @@ paths:
                       entity:
                         href: /v2/payment-links/pl_qng5gbbv8NAZ5gpM5ZYgx
                         type: application/hal+json
+        '400':
+          description: The request was made with an authentication method that is not supported by this endpoint.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 400
+                title: Bad Request
+                detail: Invalid Authorization header
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/overview/handling-errors
+                    type: text/html
         '401':
           $ref: '#/components/responses/401-unauthorized'
         '404':
@@ -20411,6 +20425,21 @@ paths:
                     domainName: pay.example.org
                     displayName: Chuck Norris's Store
                     signature: 308006092a864886f7...8cc030ad3000000000000
+        '400':
+          description: The request contains issues, or was made with a test mode credential.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 400
+                title: Bad Request
+                detail: This API endpoint is only available in live mode and cannot be accessed in test mode.
+                field: testmode
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/overview/handling-errors
+                    type: text/html
         '401':
           $ref: '#/components/responses/401-unauthorized'
         '422':
