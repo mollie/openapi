@@ -14702,7 +14702,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/payment-response'
+                $ref: '#/components/schemas/payment-response-embedded'
               examples:
                 get-payment-200-1:
                   $ref: '#/components/examples/get-payment'
@@ -18764,7 +18764,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/refund-response'
+                $ref: '#/components/schemas/refund-response-embedded'
               examples:
                 get-refund-200-1:
                   $ref: '#/components/examples/get-refund'
@@ -19360,7 +19360,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/entity-chargeback'
+                $ref: '#/components/schemas/entity-chargeback-embedded'
               examples:
                 get-chargeback-200-1:
                   summary: A single payment chargeback
@@ -20219,7 +20219,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/capture-response'
+                $ref: '#/components/schemas/capture-response-embedded'
               examples:
                 get-capture-200-1:
                   $ref: '#/components/examples/get-capture'
@@ -42323,6 +42323,45 @@ components:
                   items:
                     $ref: '#/components/schemas/method'
         - $ref: '#/components/schemas/extra-parameter-parameters'
+    payment-response-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - amount
+        - description
+        - status
+        - profileId
+        - sequenceType
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/payment-response'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                when the `embed` parameter was used.
+              readOnly: true
+              properties:
+                captures:
+                  type: array
+                  description: The captures created for this payment. Only present when `embed=captures` is requested.
+                  items:
+                    $ref: '#/components/schemas/capture-response'
+                refunds:
+                  type: array
+                  description: The refunds created for this payment. Only present when `embed=refunds` is requested.
+                  items:
+                    $ref: '#/components/schemas/refund-response'
+                chargebacks:
+                  type: array
+                  description: The chargebacks created for this payment. Only present when `embed=chargebacks` is requested.
+                  items:
+                    $ref: '#/components/schemas/entity-chargeback'
     description:
       type: string
       description: |-
@@ -43485,6 +43524,84 @@ components:
         - type: object
           required:
             - amount
+    refund-response-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - amount
+        - description
+        - status
+        - paymentId
+        - metadata
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/refund-response'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                when the `embed` parameter was used.
+              readOnly: true
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response'
+                    - description: The payment this refund was created for. Only present when `embed=payment` is requested.
+    entity-chargeback-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - amount
+        - createdAt
+        - paymentId
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/entity-chargeback'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                when the `embed` parameter was used.
+              readOnly: true
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response'
+                    - description: The payment this chargeback was issued for. Only present when `embed=payment` is requested.
+    capture-response-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - amount
+        - status
+        - createdAt
+        - paymentId
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/capture-response'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                when the `embed` parameter was used.
+              readOnly: true
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response'
+                    - description: The payment this capture was created for. Only present when `embed=payment` is requested.
     entity-session-2:
       type: object
       additionalProperties: true
