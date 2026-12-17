@@ -25957,6 +25957,20 @@ paths:
           $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
+        '410':
+          description: The mandate is no longer available.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 410
+                title: Gone
+                detail: The mandate is no longer available
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
